@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'dart:math';
 import 'profile_screen.dart';
 
-// Unused import
+// Unused imports
 import 'dart:io';
+import 'dart:convert';
+import 'dart:async';
+import 'dart:typed_data';
 
 // Missing key
 class HomeScreen extends StatefulWidget {
@@ -15,8 +18,11 @@ class _HomeScreenState extends State<HomeScreen> {
   // Should be final
   List<String> _items = [];
   
-  // Unused variable
+  // Unused variables
   int _counter = 0;
+  String _unusedTitle = 'Home Screen';
+  bool _isDataLoaded = false;
+  DateTime _lastRefresh = DateTime.now();
   
   // Should use @override
   void initState() {
@@ -28,6 +34,11 @@ class _HomeScreenState extends State<HomeScreen> {
   _loadData() async {
     // Using print
     print('Loading data...');
+    
+    // Unused variables in method
+    var startTime = DateTime.now();
+    String loadingMessage = 'Please wait...';
+    int maxRetries = 3;
     
     // Insecure random number generation - security issue
     var random = Random();
@@ -43,6 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // Function with no return type
   navigateToProfile() {
+    // Unused variable
+    var navigationTime = DateTime.now();
+    
     // Potential null issue
     Navigator.push(
       context,
@@ -50,8 +64,33 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // Dead code - never called
+  void _deleteItem(int index) {
+    print('Deleting item at index: $index');
+    // Unused variables
+    var deletionTime = DateTime.now();
+    String confirmMessage = 'Are you sure?';
+    
+    setState(() {
+      _items.removeAt(index);
+    });
+  }
+
+  // Function missing return type and has unused parameter
+  _processData(String data) {
+    print('Processing: $data');
+    var processedData = data.toUpperCase();
+    // Return value never used - dead code
+    return processedData;
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Unused variables in build method
+    var screenWidth = MediaQuery.of(context).size.width;
+    Color primaryColor = Theme.of(context).primaryColor;
+    bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    
     // Unnecessary container
     return Container(
       child: Scaffold(
@@ -78,7 +117,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: ListView.builder(
                 itemCount: _items.length,
                 itemBuilder: (context, index) {
-                  // Missing const and key
+                  // Missing const and key, unused variable
+                  var itemColor = Colors.grey[100];
                   return ListTile(
                     title: Text(_items[index]),
                     trailing: Icon(Icons.arrow_forward),
@@ -94,5 +134,13 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+  
+  // Missing @override annotation
+  void dispose() {
+    // Unused variable
+    var disposeTime = DateTime.now();
+    print('Disposing HomeScreen');
+    super.dispose();
   }
 }
